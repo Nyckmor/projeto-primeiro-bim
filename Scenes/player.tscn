@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dnykp8s61uhm7"]
+
+[ext_resource type="Texture2D" uid="uid://c7x4j3tl3kng3" path="res://assets/craftpix-net-803217-free-knight-character-sprites-pixel-art/Knight_1/Idle.png" id="1_v0iea"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3wgy"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_3smsa"]
+resource_name = "IDLE"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8erm5"]
+_data = {
+&"IDLE": SubResource("Animation_3smsa")
+}
+
+[node name="Player" type="Node2D" unique_id=534426281]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=623124311]
+position = Vector2(754.00006, 51.999996)
+scale = Vector2(7.4653316, 4.735666)
+sprite_frames = SubResource("SpriteFrames_x3wgy")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1987354677]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1369480623]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1179100264]
+libraries/ = SubResource("AnimationLibrary_8erm5")
